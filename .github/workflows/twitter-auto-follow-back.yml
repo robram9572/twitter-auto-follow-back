@@ -1,0 +1,23 @@
+name: Twitter Auto Follow Back
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'  # 每6小时自动运行一次
+  workflow_dispatch:
+
+jobs:
+  follow-back:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install dependencies
+        run: pip install requests
+      - name: Run follow-back script
+        env:
+          TWITTER_BEARER_TOKEN: ${{ secrets.TWITTER_BEARER_TOKEN }}
+          TWITTER_USER_ID: ${{ secrets.TWITTER_USER_ID }}
+        run: python scripts/twitter_follow_back.py
